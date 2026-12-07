@@ -603,6 +603,15 @@ function App() {
                     <p>{FOOTER_CONFIG.workingHours}</p>
                   </div>
                 </div>
+                <div className="contact-detail-item">
+                  <span className="contact-detail-icon">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" /></svg>
+                  </span>
+                  <div>
+                    <strong>GST Number</strong>
+                    <p>{FOOTER_CONFIG.gstNumber}</p>
+                  </div>
+                </div>
               </div>
               {FOOTER_CONFIG.mapEmbedUrl ? (
                 <div className="contact-map-wrap">
@@ -627,8 +636,8 @@ function App() {
             <p className="footer-desc">
               Driving excellence through evidence-based research. Transforming data into powerful insights that drive smarter decisions and meaningful impact.
             </p>
-            <p className="footer-desc" style={{ fontSize: '0.85rem', marginBottom: '1.2rem' }}>
-              GST: 33CRKPS7432M1Z6
+            <p className="footer-desc" style={{ fontSize: '0.9rem', fontWeight: 600, color: '#ffffff', marginBottom: '1.2rem' }}>
+              GST: {FOOTER_CONFIG.gstNumber}
             </p>
             <div className="footer-socials">
               {FOOTER_CONFIG.socialLinks.map((link) => (

@@ -28,9 +28,9 @@ export default function SurveyPhotos() {
         }
         const data = await response.json();
 
-        const S3_BASE = 'https://s3.ap-southeast-2.amazonaws.com/buildndexdev-bucket/';
+        const MEDIA_BASE = 'https://api.buildnexdev.in/media/';
         const toFullUrl = (imgPath: string) =>
-          imgPath.startsWith('http') ? imgPath : `${S3_BASE}${imgPath.replace(/^\/+/, '')}`;
+          imgPath.startsWith('http') ? imgPath : `${MEDIA_BASE}${imgPath.replace(/^\/+/, '')}`;
 
         // Handle nested images array from the response format
         const parsedPhotos: SurveyPhoto[] = [];
@@ -104,15 +104,17 @@ export default function SurveyPhotos() {
                 onClick={() => setSelectedPhoto(photo)}
               >
                 <div className="gallery-img-wrapper">
-                  <img
-                    src={photo.coverImage || '/placeholder.jpg'}
-                    alt={photo.title || photo.location || 'Survey Photo'}
-                    className="gallery-img"
-                    onError={(e) => {
-                      // Fallback image if broken
-                      (e.target as HTMLImageElement).src = '/logo.jpg';
-                    }}
-                  />
+                  {photo.coverImage && (
+                    <img
+                      src={photo.coverImage}
+                      alt={photo.title || photo.location || 'Survey Photo'}
+                      className="gallery-img"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  )}
                   {photo.images.length > 1 && (
                     <div className="gallery-img-badge">
                       +{photo.images.length - 1} More
@@ -177,7 +179,10 @@ export default function SurveyPhotos() {
               src={selectedPhoto.images[activeImageIndex]}
               alt={`${selectedPhoto.title || 'Survey'} - Image ${activeImageIndex + 1}`}
               className="lightbox-img"
-              onError={(e) => { (e.target as HTMLImageElement).src = '/logo.jpg'; }}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.style.display = 'none';
+              }}
             />
           </div>
 
@@ -190,7 +195,14 @@ export default function SurveyPhotos() {
                   className={`lightbox-thumb ${idx === activeImageIndex ? 'active' : ''}`}
                   onClick={() => setActiveImageIndex(idx)}
                 >
-                  <img src={img} alt={`Thumb ${idx + 1}`} onError={(e) => { (e.target as HTMLImageElement).src = '/logo.jpg'; }} />
+                  <img
+                    src={img}
+                    alt={`Thumb ${idx + 1}`}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
                 </button>
               ))}
             </div>

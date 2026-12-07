@@ -16,6 +16,8 @@ export const FOOTER_CONFIG = {
 
   email: 'smartresearchsolution2026@gmail.com',
 
+  gstNumber: '33CRKPS7432M1Z6',
+
   /** WhatsApp number for floating button (no + or spaces in link) */
   whatsappNumber: '918825530267',
 
