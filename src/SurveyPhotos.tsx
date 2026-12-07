@@ -20,17 +20,21 @@ export default function SurveyPhotos() {
   useEffect(() => {
     const fetchPhotos = async () => {
       try {
-        // Using the user's provided API URL
         const apiUrl = 'https://api.buildnexdev.in/srs-images/all';
         const response = await fetch(apiUrl);
         if (!response.ok) {
-          throw new Error('Failed to fetch survey photos');
+          setPhotos([]);
+          return;
         }
         const data = await response.json();
 
-        // Handle nested images array from the new response format
-        let parsedPhotos: SurveyPhoto[] = [];
-        const items = data.data || data; // Handle if wrapped in "data" or just array
+        const S3_BASE = 'https://s3.ap-southeast-2.amazonaws.com/buildndexdev-bucket/';
+        const toFullUrl = (imgPath: string) =>
+          imgPath.startsWith('http') ? imgPath : `${S3_BASE}${imgPath.replace(/^\/+/, '')}`;
+
+        // Handle nested images array from the response format
+        const parsedPhotos: SurveyPhoto[] = [];
+        const items = data.data || data;
 
         if (Array.isArray(items)) {
           items.forEach((item: any) => {
@@ -38,12 +42,10 @@ export default function SurveyPhotos() {
             let allImgs: string[] = [];
 
             if (item.images && Array.isArray(item.images) && item.images.length > 0) {
-              allImgs = item.images.map((imgPath: string) =>
-                imgPath.startsWith('http') ? imgPath : `https://s3.eu-north-1.amazonaws.com/buildnex-dev-bucket/${imgPath}`
-              );
+              allImgs = item.images.map(toFullUrl);
               coverImg = allImgs[0] || '';
             } else if (item.imageUrl || item.image || item.url) {
-              const singleImg = item.imageUrl || item.image || item.url;
+              const singleImg = toFullUrl(item.imageUrl || item.image || item.url);
               allImgs = [singleImg];
               coverImg = singleImg;
             }
